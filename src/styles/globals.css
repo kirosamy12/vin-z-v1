@@ -1,0 +1,111 @@
+/* Responsive scaling for Figma-exported fixed-width pages (1440px) */
+.figma-page-wrapper {
+  width: 1440px;
+  transform-origin: top center;
+  transform: scale(var(--page-scale, 1));
+  margin: 0 auto;
+}
+
+/* Smooth page transitions */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── Navbar: no sticky (Figma absolute layout) ─────────── */
+/* Sticky navbar breaks Figma absolute layout — removed */
+
+/* ─── Product card hover effects ───────────────────────── */
+div[class*="bg-[#f0eeed]"][class*="rounded-[20px]"],
+div[class*="bg-[#f0f0f0]"][class*="rounded-[20px]"] {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease !important;
+  will-change: transform;
+}
+
+div[class*="bg-[#f0eeed]"][class*="rounded-[20px]"]:hover,
+div[class*="bg-[#f0f0f0]"][class*="rounded-[20px]"]:hover {
+  transform: translateY(-6px) scale(1.01) !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.10) !important;
+}
+
+/* Image zoom inside product cards */
+div[class*="bg-[#f0eeed]"][class*="rounded-[20px]"] img,
+div[class*="bg-[#f0f0f0]"][class*="rounded-[20px]"] img {
+  transition: transform 0.4s ease !important;
+}
+
+div[class*="bg-[#f0eeed]"][class*="rounded-[20px]"]:hover img,
+div[class*="bg-[#f0f0f0]"][class*="rounded-[20px]"]:hover img {
+  transform: scale(1.06) !important;
+}
+
+/* ─── Category style cards hover ───────────────────────── */
+div[class*="bg-white"][class*="overflow-clip"][class*="rounded-[20px]"] {
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  cursor: pointer;
+}
+
+div[class*="bg-white"][class*="overflow-clip"][class*="rounded-[20px]"]:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08) !important;
+}
+
+/* ─── Buttons hover ─────────────────────────────────────── */
+div[class*="bg-black"][class*="rounded-[62px]"] {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
+  cursor: pointer;
+}
+
+div[class*="bg-black"][class*="rounded-[62px]"]:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25) !important;
+  background: #222 !important;
+}
+
+/* View All / outlined buttons */
+div[class*="rounded-[62px]"]:not([class*="bg-black"]):not([class*="bg-["]) {
+  transition: background 0.15s ease, transform 0.15s ease !important;
+}
+
+div[class*="rounded-[62px]"]:not([class*="bg-black"]):not([class*="bg-["]):hover {
+  background: #f5f5f5 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ─── Nav links hover ───────────────────────────────────── */
+[data-name="Frame"] {
+  transition: opacity 0.15s ease;
+}
+
+[data-name="Frame"]:hover {
+  opacity: 0.7;
+}
+
+/* ─── Loading skeleton animation ───────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -1440px 0; }
+  100% { background-position: 1440px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 1440px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
+
+/* ─── Smooth scroll for the whole page ─────────────────── */
+* {
+  scroll-behavior: smooth;
+}
+
+/* ─── Toast animation ───────────────────────────────────── */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ─── Scroll reveal base ────────────────────────────────── */
+/* Initial state set by JS, this ensures no flash */
+[data-revealed="pending"] {
+  will-change: opacity, transform;
+}
